@@ -1,0 +1,7 @@
+{
+  "users": [
+    { "username": "ayuj", "password": "pass123" },
+    { "username": "admin", "password": "admin123" },
+    { "username": "john", "password": "john123" }
+  ]
+}

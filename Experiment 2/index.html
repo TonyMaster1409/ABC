@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayuj | Software Engineer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #3373d3 0%, #c3cfe2 100%);
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* Profile Section */
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      margin-bottom: 40px;
+    }
+
+    .profile-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid #fff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      transition: transform 0.4s ease;
+    }
+
+    .profile-photo:hover {
+      transform: scale(1.08);
+    }
+
+    .name {
+      font-size: 2.8rem;
+      margin: 20px 0 10px;
+      color: #2c3e50;
+    }
+
+    .title {
+      font-size: 1.4rem;
+      color: #3498db;
+      margin-bottom: 15px;
+    }
+
+    .bio {
+      max-width: 600px;
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* Skills Section */
+    .skills-section {
+      padding: 60px 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.2rem;
+      margin-bottom: 40px;
+      color: #2c3e50;
+    }
+
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .skill-card {
+      background: white;
+      padding: 25px 20px;
+      width: 280px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 15px 35px rgba(52, 152, 219, 0.2);
+    }
+
+    .skill-card h3 {
+      margin: 15px 0;
+      color: #2c3e50;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #ecf0f1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress {
+      height: 100%;
+      background: linear-gradient(90deg, #3498db, #2980b9);
+      border-radius: 10px;
+      transition: width 1.5s ease;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 60px 20px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin: 30px 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+    }
+
+    .social-links {
+      margin-top: 40px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      margin: 0 12px;
+      background: #f8f9fa;
+      color: #2c3e50;
+      font-size: 1.5rem;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      background: #3498db;
+      color: white;
+      transform: translateY(-6px);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .profile-section {
+        padding: 40px 15px;
+      }
+      .name {
+        font-size: 2.3rem;
+      }
+      .skills-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Profile Section -->
+    <div class="profile-section">
+      <img src="https://img.freepik.com/premium-photo/man-with-dark-hair-style-his-face_745528-29302.jpg" alt="Profile Photo" class="profile-photo">
+      <h1 class="name">Ayuj Jeet</h1>
+      <p class="title">Full Stack Developer & UI/UX Enthusiast</p>
+      <p class="bio">
+        Passionate software engineer with 4+ years of experience building modern web applications. 
+        I love turning ideas into elegant digital experiences using clean code and creative design.
+      </p>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="skills-section">
+      <h2 class="section-title">Skills & Expertise</h2>
+      
+      <div class="skills-container">
+        <div class="skill-card">
+          <h3>HTML & CSS</h3>
+          <div class="progress-bar"><div class="progress" style="width: 95%"></div></div>
+        </div>
+        <div class="skill-card">
+          <h3>JavaScript / React</h3>
+          <div class="progress-bar"><div class="progress" style="width: 90%"></div></div>
+        </div>
+        <div class="skill-card">
+          <h3>Node.js & Express</h3>
+          <div class="progress-bar"><div class="progress" style="width: 85%"></div></div>
+        </div>
+        <div class="skill-card">
+          <h3>Python & Django</h3>
+          <div class="progress-bar"><div class="progress" style="width: 80%"></div></div>
+        </div>
+        <div class="skill-card">
+          <h3>UI/UX Design</h3>
+          <div class="progress-bar"><div class="progress" style="width: 75%"></div></div>
+        </div>
+        <div class="skill-card">
+          <h3>Database (SQL & MongoDB)</h3>
+          <div class="progress-bar"><div class="progress" style="width: 82%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-section">
+      <h2 class="section-title">Get In Touch</h2>
+      
+      <div class="contact-info">
+        <div class="contact-item">
+          <span>✉️</span>
+          <strong>ayuj.jeet@email.com</strong>
+        </div>
+        <div class="contact-item">
+          <span>📞</span>
+          <strong>+91 98765 43210</strong>
+        </div>
+      </div>
+
+      <div class="social-links">
+        <a href="#" target="_blank">🔗</a>
+        <a href="#" target="_blank">🐦</a>
+        <a href="#" target="_blank">💼</a>
+        <a href="#" target="_blank">📸</a>
+        <a href="#" target="_blank">𝕏</a>
+      </div>
+
+      <p style="margin-top: 40px; color: #777;">
+        Mumbai, Maharashtra, India
+      </p>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+    <h2>Dashboard</h2>
+
+    <h3 id="welcome"></h3>
+
+    <button onclick="logout()">Logout</button>
+
+    <script>
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            document.body.innerHTML = "<h2>Please login first</h2>";
+        } else {
+            fetch('/dashboard-data', {
+                method: 'GET',
+                headers: {
+                    Authorization: 'Bearer ' + token
+                }
+            })
+            .then(res => {
+                if (!res.ok) throw new Error("Unauthorized");
+                return res.json();
+            })
+            .then(data => {
+                document.getElementById("welcome").innerText = data.message;
+            })
+            .catch(() => {
+                document.body.innerHTML = "<h2>Access denied</h2>";
+            });
+        }
+
+        function logout() {
+            localStorage.removeItem("token");
+            window.location.href = "/login.html";
+        }
+    </script>
+</body>
+</html>

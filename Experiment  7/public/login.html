@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+    <h2>Login Page</h2>
+
+    <input type="text" id="username" placeholder="Enter Username" />
+    <br><br>
+
+    <input type="password" id="password" placeholder="Enter Password" />
+    <br><br>
+
+    <button onclick="login()">Login</button>
+
+    <p id="message" style="color:green;"></p>
+    <p id="error" style="color:red;"></p>
+
+    <br>
+    <a href="/register.html">New user? Register here</a>
+
+    <script>
+        async function login() {
+            const username = document.getElementById("username").value.trim();
+            const password = document.getElementById("password").value;
+
+            // Clear previous messages
+            document.getElementById("error").innerText = "";
+            document.getElementById("message").innerText = "";
+
+            if (!username || !password) {
+                document.getElementById("error").innerText = "Please enter username and password";
+                return;
+            }
+
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (!res.ok) {
+                    // show backend error message if available
+                    const errData = await res.json();
+                    document.getElementById("error").innerText = errData.message || "Login failed";
+                    return;
+                }
+
+                const data = await res.json();
+
+                // ✅ Store token in localStorage
+                localStorage.setItem("token", data.token);
+
+                // ✅ Redirect to dashboard
+                window.location.href = "/dashboard";
+
+            } catch (err) {
+                document.getElementById("error").innerText = "Network error, try again";
+                console.error(err);
+            }
+        }
+    </script>
+</body>
+</html>

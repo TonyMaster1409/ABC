@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subsequence Checker - React + PHP + AJAX</title>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/babel-standalone/babel.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+    h1 { text-align: center; margin-bottom: 30px; }
+    textarea, input {
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+    }
+    button {
+      padding: 14px 30px;
+      font-size: 1.1rem;
+      background: #ff5722;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    button:hover { background: #f4511e; }
+    .result {
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+      min-height: 60px;
+    }
+    .yes { background: rgba(76, 175, 80, 0.8); }
+    .no  { background: rgba(244, 67, 54, 0.8); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    function App() {
+      const [string1, setString1] = React.useState("");
+      const [string2, setString2] = React.useState("");
+      const [result, setResult] = React.useState(null);
+      const [loading, setLoading] = React.useState(false);
+
+      const checkSubsequence = async () => {
+        if (!string1 || !string2) {
+          alert("Please enter both strings!");
+          return;
+        }
+
+        setLoading(true);
+        setResult(null);
+
+        try {
+          const response = await fetch('backend/check.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ string1, string2 })
+          });
+
+          const data = await response.json();
+
+          setResult({
+            message: data.message,
+            isYes: data.isSubsequence
+          });
+        } catch (error) {
+          setResult({ message: "Error connecting to server", isYes: false });
+          console.error(error);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      return React.createElement('div', { className: 'container' },
+        React.createElement('h1', null, '🔍 Subsequence Checker (React + PHP + AJAX)'),
+
+        React.createElement('label', null, 'String 1 (the potential subsequence):'),
+        React.createElement('textarea', {
+          rows: 2,
+          placeholder: "e.g., abc",
+          value: string1,
+          onChange: (e) => setString1(e.target.value)
+        }),
+
+        React.createElement('label', null, 'String 2 (the main string):'),
+        React.createElement('textarea', {
+          rows: 3,
+          placeholder: "e.g., ahbgdc",
+          value: string2,
+          onChange: (e) => setString2(e.target.value)
+        }),
+
+        React.createElement('button', {
+          onClick: checkSubsequence,
+          disabled: loading
+        }, loading ? "Checking..." : "Check if String1 is Subsequence of String2"),
+
+        result && React.createElement('div', {
+          className: `result ${result.isYes ? 'yes' : 'no'}`
+        }, result.message)
+      );
+    }
+
+    ReactDOM.render(
+      React.createElement(App),
+      document.getElementById('root')
+    );
+  </script>
+</body>
+</html>

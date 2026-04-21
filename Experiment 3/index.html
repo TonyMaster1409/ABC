@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Air Ticket Discount Offer</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 40px 50px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 2.2rem;
+    }
+
+    .input-group {
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      background: rgba(255,255,255,0.9);
+      color: #333;
+    }
+
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.5);
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 14px 40px;
+      font-size: 1.2rem;
+      background: #ff6b6b;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #ff5252;
+      transform: translateY(-3px);
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      min-height: 60px;
+    }
+
+    .true { color: #2ecc71; }
+    .false { color: #e74c3c; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>✈️ Discount Eligibility Checker</h1>
+    <p style="margin-bottom: 30px;">Get 20% off if both you and your brother are under 25 years old!</p>
+
+    <div class="input-group">
+      <label for="userAge">Your Age</label>
+      <input type="number" id="userAge" placeholder="Enter your age" min="0">
+    </div>
+
+    <div class="input-group">
+      <label for="brotherAge">Brother's Age</label>
+      <input type="number" id="brotherAge" placeholder="Enter your brother's age" min="0">
+    </div>
+
+    <button id="checkBtn">Check Eligibility</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+
+      $("#checkBtn").click(function() {
+        
+        // Get input values
+        let userAge = parseInt($("#userAge").val());
+        let brotherAge = parseInt($("#brotherAge").val());
+
+        let resultDiv = $("#result");
+        resultDiv.removeClass("true false");
+
+        // Validation: Age must be non-negative and valid numbers
+        if (isNaN(userAge) || isNaN(brotherAge)) {
+          resultDiv.html("❌ Please enter valid ages").addClass("false");
+          return;
+        }
+
+        if (userAge <= 0 || brotherAge <= 0) {
+          resultDiv.html("❌ Age must be greater than 0").addClass("false");
+          return;
+        }
+
+        // Check eligibility: Both must be less than 25
+        let isEligible = (userAge < 25) && (brotherAge < 25);
+
+        // Display result
+        if (isEligible) {
+          resultDiv.html("✅ true <br><small>You are eligible for 20% discount!</small>")
+                    .addClass("true");
+        } else {
+          resultDiv.html("❌ false <br><small>Sorry, you are not eligible for the discount.</small>")
+                    .addClass("false");
+        }
+      });
+
+      // Optional: Allow pressing Enter key in inputs
+      $("#userAge, #brotherAge").keypress(function(e) {
+        if (e.which === 13) {
+          $("#checkBtn").click();
+        }
+      });
+
+    });
+  </script>
+
+</body>
+</html>

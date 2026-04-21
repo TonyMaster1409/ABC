@@ -1,0 +1,33 @@
+.chessboard {
+      display: table;
+      border: 10px solid #4a2c0b; /* Wooden frame */
+      background: #4a2c0b;
+      margin: 40px auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .row {
+      display: table-row;
+    }
+
+    .square {
+      display: table-cell;
+      width: 60px;
+      height: 60px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 40px;
+      border: 1px solid #333;
+    }
+
+    .light {
+      background-color: #f0d9b5;
+    }
+
+    .dark {
+      background-color: #b58863;
+    }
+
+    .square:hover {
+      opacity: 0.85;
+    }

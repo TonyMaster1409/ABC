@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Binary Tree Traversals Visualizer</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .tree-container {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0;
+      padding: 20px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 15px;
+      min-height: 280px;
+    }
+
+    .node {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffeb3b;
+      color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      position: relative;
+      transition: all 0.4s ease;
+    }
+
+    .node.highlight {
+      background: #4caf50;
+      color: white;
+      transform: scale(1.3);
+    }
+
+    .tree {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .level {
+      display: flex;
+      gap: 60px;
+      margin: 30px 0;
+    }
+
+    /* Simple tree lines */
+    .node::before {
+      content: '';
+      position: absolute;
+      background: rgba(255,255,255,0.4);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 1.1rem;
+      background: #ff5722;
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #f4511e;
+      transform: translateY(-3px);
+    }
+
+    .output {
+      background: rgba(0,0,0,0.3);
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+      font-family: monospace;
+      font-size: 1.3rem;
+      min-height: 80px;
+    }
+
+    .traversal-title {
+      margin: 15px 0 8px;
+      font-weight: 600;
+      color: #ffeb3b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🌳 Binary Tree Traversals Visualizer</h1>
+
+    <!-- Tree Visualization -->
+    <div class="tree-container">
+      <div class="tree">
+        <!-- Root -->
+        <div class="node" id="node10">10</div>
+        
+        <!-- Level 2 -->
+        <div class="level">
+          <div class="node" id="node5">5</div>
+          <div class="node" id="node15">15</div>
+        </div>
+
+        <!-- Level 3 -->
+        <div class="level">
+          <div class="node" id="node3">3</div>
+          <div class="node" id="node7">7</div>
+          <div class="node" id="node12">12</div>
+          <div class="node" id="node18">18</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="preorderBtn">Preorder Traversal</button>
+      <button id="inorderBtn">Inorder Traversal</button>
+      <button id="postorderBtn">Postorder Traversal</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+
+    <div class="output">
+      <div class="traversal-title" id="preTitle">Preorder (Root → Left → Right):</div>
+      <div id="preorder">Click button to start</div>
+
+      <div class="traversal-title" id="inTitle">Inorder (Left → Root → Right):</div>
+      <div id="inorder">Click button to start</div>
+
+      <div class="traversal-title" id="postTitle">Postorder (Left → Right → Root):</div>
+      <div id="postorder">Click button to start</div>
+    </div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+
+      // Binary Tree Nodes (values)
+      const treeNodes = {
+        10: $("#node10"),
+        5:  $("#node5"),
+        15: $("#node15"),
+        3:  $("#node3"),
+        7:  $("#node7"),
+        12: $("#node12"),
+        18: $("#node18")
+      };
+
+      // Reset function
+      function resetHighlights() {
+        $(".node").removeClass("highlight");
+      }
+
+      // Highlight node with delay
+      function highlightNode(value, delay) {
+        return new Promise(resolve => {
+          setTimeout(() => {
+            resetHighlights();
+            treeNodes[value].addClass("highlight");
+            resolve();
+          }, delay);
+        });
+      }
+
+      // Preorder Traversal: Root → Left → Right
+      async function preorderTraversal() {
+        resetHighlights();
+        let result = [];
+        
+        async function traverse(node) {
+          if (!node) return;
+          
+          await highlightNode(node, 600);
+          result.push(node);
+          
+          // Left subtree
+          if (node === 10) { await traverse(5); }
+          else if (node === 5) { await traverse(3); await traverse(7); }
+          else if (node === 15) { await traverse(12); await traverse(18); }
+        }
+
+        await traverse(10);
+        $("#preorder").text(result.join(" → "));
+      }
+
+      // Inorder Traversal: Left → Root → Right
+      async function inorderTraversal() {
+        resetHighlights();
+        let result = [];
+        
+        async function traverse(node) {
+          if (!node) return;
+          
+          // Left
+          if (node === 10) { await traverse(5); }
+          else if (node === 5) { await traverse(3); }
+          else if (node === 15) { await traverse(12); }
+
+          await highlightNode(node, 600);
+          result.push(node);
+
+          // Right
+          if (node === 5) { await traverse(7); }
+          else if (node === 10) { await traverse(15); }
+          else if (node === 15) { await traverse(18); }
+        }
+
+        await traverse(10);
+        $("#inorder").text(result.join(" → "));
+      }
+
+      // Postorder Traversal: Left → Right → Root
+      async function postorderTraversal() {
+        resetHighlights();
+        let result = [];
+        
+        async function traverse(node) {
+          if (!node) return;
+          
+          // Left
+          if (node === 10) { await traverse(5); }
+          else if (node === 5) { await traverse(3); await traverse(7); }
+          else if (node === 15) { await traverse(12); await traverse(18); }
+
+          await highlightNode(node, 600);
+          result.push(node);
+        }
+
+        await traverse(10);
+        $("#postorder").text(result.join(" → "));
+      }
+
+      // Button Events
+      $("#preorderBtn").click(async function() {
+        await preorderTraversal();
+      });
+
+      $("#inorderBtn").click(async function() {
+        await inorderTraversal();
+      });
+
+      $("#postorderBtn").click(async function() {
+        await postorderTraversal();
+      });
+
+      $("#resetBtn").click(function() {
+        resetHighlights();
+        $("#preorder").text("Click button to start");
+        $("#inorder").text("Click button to start");
+        $("#postorder").text("Click button to start");
+      });
+
+    });
+  </script>
+
+</body>
+</html>

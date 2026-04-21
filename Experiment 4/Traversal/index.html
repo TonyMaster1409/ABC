@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Tree Traversals</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+    #treeArea {
+        position: relative;
+        height: 400px;
+        margin-top: 30px;
+    }
+
+    .node {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #4ecdc4;
+        color: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        font-weight: bold;
+        transition: 0.5s;
+    }
+
+    .visited {
+        background: #ff6b6b !important;
+        transform: scale(1.2);
+    }
+
+        .output {
+            background: #1e1e2e;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            margin: 10px 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+        }
+        .clear-btn {
+            background: #4ecdc4;
+        }
+        .clear-btn:hover {
+            background: #45b7aa;
+        }
+        
+        </style>
+        <div id="traversalOutput" class="output" style="text-align:center;">
+    Click a traversal button to see output...
+</div>
+        
+   
+        <div id="treeArea"></div>
+
+<div style="text-align:center;">
+    <button onclick="animateTraversal('pre')">Preorder</button>
+    <button onclick="animateTraversal('in')">Inorder</button>
+    <button onclick="animateTraversal('post')">Postorder</button>
+</div>
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌳 Binary Tree Traversals</h1>
+        
+        <div class="tree">
+            <strong>Given Binary Tree:</strong><br><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp; \<br>
+            &nbsp;&nbsp;&nbsp;&nbsp; 2 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 3<br>
+            &nbsp;&nbsp; / &nbsp;&nbsp; \ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; /<br>
+            4 &nbsp;&nbsp;&nbsp; 5 &nbsp;&nbsp;&nbsp;&nbsp; 6<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; \<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 7
+        </div>
+
+        <div style="text-align: center; margin: 20px 0;">
+            <button onclick="showTraversals()">Show All Traversals</button>
+            <button class="clear-btn" onclick="clearOutput()">Clear Output</button>
+        </div>
+
+        <div id="output"></div>
+    </div>
+
+    <script>
+class Node {
+    constructor(data, x, y) {
+        this.data = data;
+        this.left = null;
+        this.right = null;
+        this.x = x;
+        this.y = y;
+        this.el = null;
+    }
+}
+
+// Create tree with positions
+function buildTree() {
+    let root = new Node(1, 350, 20);
+    root.left = new Node(2, 250, 100);
+    root.right = new Node(3, 450, 100);
+    root.left.left = new Node(4, 200, 200);
+    root.left.right = new Node(5, 300, 200);
+    root.right.left = new Node(6, 400, 200);
+    root.left.right.right = new Node(7, 330, 300);
+    return root;
+}
+
+// Draw nodes
+function drawTree(root) {
+    const area = document.getElementById("treeArea");
+    area.innerHTML = "";
+
+    function create(node) {
+        if (!node) return;
+
+        let div = document.createElement("div");
+        div.className = "node";
+        div.innerText = node.data;
+        div.style.left = node.x + "px";
+        div.style.top = node.y + "px";
+
+        area.appendChild(div);
+        node.el = div;
+
+        create(node.left);
+        create(node.right);
+    }
+
+    create(root);
+}
+
+// Traversals
+function preorder(node, arr) {
+    if (!node) return;
+    arr.push(node);
+    preorder(node.left, arr);
+    preorder(node.right, arr);
+}
+
+function inorder(node, arr) {
+    if (!node) return;
+    inorder(node.left, arr);
+    arr.push(node);
+    inorder(node.right, arr);
+}
+
+function postorder(node, arr) {
+    if (!node) return;
+    postorder(node.left, arr);
+    postorder(node.right, arr);
+    arr.push(node);
+}
+
+// Animation function
+function animateTraversal(type) {
+    let root = buildTree();
+    drawTree(root);
+
+    let order = [];
+    let label = "";
+
+    if (type === "pre") {
+        preorder(root, order);
+        label = "Preorder (Root → Left → Right)";
+    }
+    if (type === "in") {
+        inorder(root, order);
+        label = "Inorder (Left → Root → Right)";
+    }
+    if (type === "post") {
+        postorder(root, order);
+        label = "Postorder (Left → Right → Root)";
+    }
+
+    // Reset node colors
+    order.forEach(n => n.el.classList.remove("visited"));
+
+    // Output box
+    const outputDiv = document.getElementById("traversalOutput");
+    outputDiv.innerHTML = `<strong>${label}</strong><br><br>`;
+
+    let result = [];
+
+    order.forEach((node, i) => {
+        setTimeout(() => {
+            // Highlight node
+            node.el.classList.add("visited");
+
+            // Add to output
+            result.push(node.data);
+            outputDiv.innerHTML = `
+                <strong>${label}</strong><br><br>
+                ${result.join(" → ")}
+            `;
+        }, i * 800);
+    });
+}
+
+// load tree initially
+window.onload = () => {
+    drawTree(buildTree());
+};
+</script>
+</body>
+</html>
